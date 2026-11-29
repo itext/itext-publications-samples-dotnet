@@ -5,9 +5,9 @@ using System.Text;
 using iText.Html2pdf;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Action;
-using iText.StyledXmlParser.Jsoup;
-using iText.StyledXmlParser.Jsoup.Nodes;
-using iText.StyledXmlParser.Jsoup.Select;
+using Org.Jsoup;
+using Org.Jsoup.Nodes;
+using Org.Jsoup.Select;
 
 namespace iText.Samples.Sandbox.Bookmarks
 {
