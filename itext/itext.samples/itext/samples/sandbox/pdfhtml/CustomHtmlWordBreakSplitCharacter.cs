@@ -7,6 +7,7 @@ using iText.Html2pdf.Css.Apply;
 using iText.Html2pdf.Css.Apply.Impl;
 using iText.IO.Font.Otf;
 using iText.Layout;
+using iText.Layout.Element;
 using iText.Layout.Properties;
 using iText.Layout.Splitting;
 using iText.StyledXmlParser.Node;
@@ -69,17 +70,20 @@ namespace iText.Samples.Sandbox.Pdfhtml
             public void Apply(ProcessorContext context, IStylesContainer stylesContainer, ITagWorker tagWorker)
             {
                 defaultCssApplier.Apply(context, stylesContainer, tagWorker);
-                IPropertyContainer elementResult = tagWorker.GetElementResult();
-                if (elementResult != null)
+                if (tagWorker is SpanTagWorker)
                 {
-                    SetCustomSplitCharacter(elementResult);
-                }
-                else if (tagWorker is SpanTagWorker)
-                {
-                    // If current element is span, then set the custom split character to nested elements
-                    foreach (IPropertyContainer ownLeafElement in ((SpanTagWorker) tagWorker).GetOwnLeafElements())
+                    foreach (IPropertyContainer element in ((SpanTagWorker)tagWorker).GetAllElements())
                     {
-                        SetCustomSplitCharacter(ownLeafElement);
+                        if (element is ILeafElement)
+                        {
+                            SetCustomSplitCharacter(element);
+                        }
+                    }
+                } else
+                {
+                    IPropertyContainer elementResult = tagWorker.GetElementResult();
+                    if (elementResult != null) {
+                        SetCustomSplitCharacter(elementResult);
                     }
                 }
             }
