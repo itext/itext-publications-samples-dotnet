@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="100" viewBox="0 0 420 100">
+  <rect x="5" y="15" width="145" height="70" rx="8" fill="#ebf3f7" stroke="#005a82" />
+  <text x="28" y="58" font-family="sans-serif" font-size="22" fill="#005a82">Markdown</text>
+  <path d="M165 50 H245 M230 35 L245 50 L230 65" fill="none" stroke="#005a82" stroke-width="4" />
+  <rect x="265" y="15" width="145" height="70" rx="8" fill="#005a82" />
+  <text x="315" y="58" font-family="sans-serif" font-size="22" fill="white">PDF</text>
+</svg>
